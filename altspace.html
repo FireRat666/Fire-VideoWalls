@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0b0e">
+<title>Altspace guide: Video Walls</title>
+<meta name="description" content="How to install and set up the Video Walls kit in an Altspace world with the SideQuest Creator SDK and Fire-V-Player.">
+<link rel="canonical" href="https://video-walls.firer.at/altspace.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fire-V-Player Video Walls">
+<meta property="og:title" content="Altspace guide: Video Walls">
+<meta property="og:description" content="How to install and set up the Video Walls kit in an Altspace world with the SideQuest Creator SDK and Fire-V-Player.">
+<meta property="og:url" content="https://video-walls.firer.at/altspace.html">
+<meta property="og:image" content="https://video-walls.firer.at/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A room with a video repeated over its walls, floor, ceiling and columns">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/icon.svg" width="28" height="28" alt="">Video Walls</a>
+<nav aria-label="Site"><a href="altspace.html" aria-current="page">Altspace guide</a><a href="vrchat.html">VRChat guide</a><a href="reference.html">Panel and screens</a><a href="index.html#get">Get the kit</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap doc">
+<nav class="toc" aria-label="On this page"><ul><li><a href="#need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#setup">Set up your room</a></li><li><a href="#menus">The menus</a></li><li><a href="#panel">Who can change what</a></li><li><a href="#room-styles">Room Styles</a></li><li><a href="#graphs">Your own graphs and shaders</a></li><li><a href="#fireratshader">With FireRatShader</a></li><li><a href="#updating">Update the kit</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></nav>
+<article>
+<h1>Altspace guide</h1>
+<p class="lead">From importing the package to a room full of video. If you're building for VRChat, use the <a href="vrchat.html">VRChat guide</a>.</p>
+<h2 id="need">What you need</h2>
+<ul><li>Unity 6.3 (6000.3) with the <strong>SideQuest Creator SDK</strong> 4.0.29 or newer. Visual Scripting comes with it.</li>
+<li>A scene with the <strong>Fire-V-Player</strong> snippet. The <a href="https://firer.at/pages/FireVPlayer/">Fire-V-Player setup guide</a> shows how to add it.</li>
+<li>The <a href="https://ko-fi.com/FireRat666/shop">Altspace Video Walls package</a> from Ko-fi.</li></ul><p>URP and the built-in render pipeline both work.</p>
+<h2 id="install">Install</h2>
+<ol><li>In Unity, use <strong>Assets &gt; Import Package &gt; Custom Package</strong> and pick <code>Fire-V-Player-Video-Walls-&lt;version&gt;.unitypackage</code>.</li><li>Import everything.</li></ol>
+<p>The kit's DLL only runs in the Unity editor and isn't part of your world's build. Your world uses the shaders, materials and graph it writes into <code>Assets/Fire-V-Player/</code>.</p>
+<h2 id="setup">Set up your room</h2>
+<ol><li>In the Hierarchy, select the objects that should show the video, for example your room's parent object. Their children count too.</li><li>Use <strong>GameObject &gt; Fire-V-Player &gt; Video Walls</strong>, or right-click in the Hierarchy.</li><li>A <code>Fire-V-Player Video Walls</code> object appears. Move its children where they belong:
+<ul><li><strong>Panel Mover:</strong> the grab bar under the panel. Put it where people can reach it.</li>
+<li><strong>Centre:</strong> the middle of the room, used by Wrap, Sphere, Dome and Tunnel.</li>
+<li><strong>Video Light:</strong> in front of the screen, pointing into the room.</li>
+<li><strong>Video Projector:</strong> where the projector throws the picture from. Its blue (Z) axis is where it points.</li>
+<li><strong>Reflected Screen:</strong> the screen the floor reflection shows. It moves to the Fire-V-Player screen each time you use <strong>Update Video Wall Files</strong>.</li></ul></li>
+<li>Upload the world. Play a video, open the panel and turn the walls on.</li></ol><p>In the Scene view, the Centre, the Video Projector (and where its picture lands) and the Reflected Screen are outlined in orange. <strong>Tools &gt; Fire-V-Player &gt; Show Video Helpers</strong> turns that off.</p>
+<h2 id="menus">The menus</h2>
+<p>All of these are under <strong>GameObject &gt; Fire-V-Player</strong>, and in the Hierarchy's right-click menu.</p><div class="scroll"><table><thead><tr><th scope="col">Menu item</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Video Walls</th><td>Makes the Video Walls object for the selected objects, and writes the shaders, materials and graph.</td></tr><tr><th scope="row">Add to Video Walls, Remove from Video Walls</th><td>Adds or takes out the selected objects later. Undo works.</td></tr><tr><th scope="row">Video Screen</th><td>Flat, Curved, Half Dome, Dome, Sphere or Cylinder. Adds a screen of that shape, with its own material in <code>Assets/Fire-V-Player/Screens/</code>.</td></tr><tr><th scope="row">Video Floor Reflection</th><td>For floors whose shader can't show the reflection: lays a mesh on the floor that does. Select the screen to put it in front of that screen, or the floor to cover the floor.</td></tr><tr><th scope="row">Update Video Wall Files</th><td>Run this after importing a newer version. It keeps your objects, settings and material changes.</td></tr><tr><th scope="row">Room Styles, Update Room Styles</th><td>Adds the <a href="#room-styles">Room Styles</a> panel, and makes its copies of your materials.</td></tr></tbody></table></div>
+<h2 id="panel">Who can change what</h2>
+<p>The panel works the same way on both platforms. <a href="reference.html">Panel and screens</a> explains every tab, the 12 styles, and the settings on a screen's material.</p><ul><li><strong>Space admins</strong> choose <strong>Everyone</strong>, which is saved for the whole space and for people who join later, or <strong>Just me</strong>.</li><li><strong>Everyone else</strong> changes only their own view. To stop that and hide the panel from them, untick <code>LocalChanges</code> on the Video Walls object's Variables.</li><li><strong>Calm view</strong> works for everyone, always.</li></ul>
+<h3>The hand controls button</h3><p>If your Fire-V-Player has <code>hand-controls="true"</code>, people also get a Video Walls button to the right of Volume Up. It brings the panel in front of them, and pressing it again puts the panel back. To leave the button out, clear <code>HandButtonTemplate</code> on the Video Walls object's Variables.</p>
+<h2 id="room-styles">Room Styles</h2>
+<p>A second panel that switches the look of the whole space between your room's own materials and styles you bring, such as a Matrix, snow or a rave. The kit has no style shaders of its own: any shader you have can be a style.</p>
+<ol><li>Make a material for each style, set the way you want it to look.</li>
+<li>Select the room's objects, or nothing to use the Video Walls' <code>Surfaces</code>, and use <strong>GameObject &gt; Fire-V-Player &gt; Room Styles</strong>.</li>
+<li>On the new <strong>Fire-V-Player Room Styles</strong> object, fill in its variables (below).</li>
+<li>Use <strong>GameObject &gt; Fire-V-Player &gt; Update Room Styles</strong>. Run it again whenever you change the room, <code>Surfaces</code> or <code>Styles</code>.</li></ol>
+<div class="scroll"><table><thead><tr><th scope="col">Variable</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>Styles</code></th><td>Your style materials, up to 8. The panel's first button is always Default, the room's own look.</td></tr>
+<tr><th scope="row"><code>StyleNames</code></th><td>What the panel calls each style. Empty uses the material's name.</td></tr>
+<tr><th scope="row"><code>StyleColours</code></th><td>The colour property the panel's Colour slider sets for each style, such as <code>_CodeColor</code>. Empty means no slider.</td></tr>
+<tr><th scope="row"><code>StyleGlobals</code></th><td>A global float that fades from 0 to 1 over <code>FadeSeconds</code> while the style is on, for shaders that follow one. Or empty.</td></tr>
+<tr><th scope="row"><code>AdminsOnly</code></th><td>Tick it so only admins can change the style.</td></tr>
+<tr><th scope="row"><code>StartValues</code></th><td>The style it starts on (0 is Default) and the colour (0 to 100).</td></tr>
+</tbody></table></div>
+<p>Transparent, unlit and particle materials usually keep their own look in every style. While the video walls are on they stay over the new style, which shows when they go off.</p>
+<p>The colour slider changes the style's material copies, so colours you pick in Play mode stay changed. <strong>Update Room Styles</strong> puts them back.</p>
+<h2 id="graphs">Your own graphs and shaders</h2>
+<p>Trigger these custom events on the Video Walls object:</p><ul><li><code>Toggle</code> turns the walls on or off.</li><li><code>NextStyle</code> goes to the next style.</li><li><code>Set</code> changes one setting. It takes the setting's number from <code>SettingNames</code>, then its value.</li><li><code>RefreshMaterials</code> is for after your graph changes the surfaces' materials.</li><li><code>CalmOn</code> and <code>CalmOff</code> switch Calm view, for example from an "Enter with calm view" button. Objects in <code>CalmTargets</code> get the same two events.</li></ul>
+<p>Any shader can show the projector light and the floor reflection:</p>
+<pre><code>// CG
+UNITY_DECLARE_TEX2D( _FVPVideoTex );
+#define FVP_SAMPLE_VIDEO( uv ) UNITY_SAMPLE_TEX2D_LOD( _FVPVideoTex, uv, 0 ).rgb
+// or HLSL (URP): sampler2D _FVPVideoTex;
+//   #define FVP_SAMPLE_VIDEO( uv ) tex2Dlod( _FVPVideoTex, float4( uv, 0, 0 ) ).rgb
+#include "Assets/Fire-V-Player/FireVPlayerVideo.cginc"  // in URP, after Core.hlsl
+
+// in the fragment shader, with the world position and normalized world normal:
+emission += albedo * FVPProjectorColour( worldPos, normal )
+          + FVPReflectionColour( worldPos, normal );</code></pre>
+<h2 id="fireratshader">With FireRatShader</h2>
+<p>The kit's own shaders are unlit, so while the walls are on the room's textures and lighting are hidden. <a href="https://shader.firer.at/">FireRatShader</a> puts the video inside the room's own material instead, so lighting, normal maps, shadows and emission still apply. This is in the <a href="https://ko-fi.com/s/6c04b4498c">Free edition</a> too.</p>
+<ul><li>Leave objects with a FireRatShader material out of the Video Walls' <code>Surfaces</code>. They show the video themselves.</li><li>Turn on <strong>Follow the Fire-V-Player Panel</strong> in the material, and the Video Walls panel drives it.</li><li><a href="https://ko-fi.com/s/0ae54bd7a3">FireRatShader Pro</a> adds 16 video effects, such as CRT, glitch and halftone, and can pulse the video to the music.</li></ul>
+<h2 id="updating">Update the kit</h2>
+<ol><li>Import the newer <code>.unitypackage</code> over the old one.</li><li>Use <strong>GameObject &gt; Fire-V-Player &gt; Update Video Wall Files</strong> in each scene that has Video Walls or Room Styles.</li></ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3>"Unable to resolve reference" or missing type errors</h3><p>Update the SideQuest Creator SDK to 4.0.29 or newer.</p><h3>The walls are dark</h3><p>Check that a video is playing, and that the Video Walls object's <code>VideoScreen</code> is still in the scene and switched on. It can be tucked away out of sight.</p><h3>The reflection is in the wrong place</h3><p>Use <strong>Update Video Wall Files</strong>, which moves the Reflected Screen to the Fire-V-Player screen.</p><h3>Still stuck?</h3><p><a href="https://firer.at/contact.html">Contact me</a> with your Unity and SDK versions and any errors in the Console.</p>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Fire-V-Player Video Walls, made by <a href="https://firer.at/">FireRat</a></p>
+<a href="https://ko-fi.com/FireRat666/shop">Ko-fi shop</a>
+<a href="https://firer.at/contact.html">Contact</a>
+<a href="https://github.com/FireRat666/Fire-VideoWalls">GitHub</a>
+<a href="https://firer.at/pages/FireVPlayer/">Fire-V-Player</a>
+<a href="https://shader.firer.at/">FireRatShader</a>
+</div></footer>
+</body>
+</html>

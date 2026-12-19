@@ -1,0 +1,23 @@
+Fire-V-Player Video Walls website
+Copyright (c) 2026 FireRat. All rights reserved.
+
+This repository is public so the website can be hosted and its guides can be
+read. It is NOT open source, and no licence is granted to its code.
+
+Without written permission from FireRat you may not:
+
+  - copy, use, modify, adapt, translate, redistribute, sell or host the code in
+    this repository, or any part of it
+  - deobfuscate, decompile or reverse engineer it, or extract its shaders
+  - use it to recreate or replicate the preview or the Video Walls kit in any
+    form, including with automated or AI tools
+
+You may view the website and follow, link to and quote from its guides.
+
+Nothing here limits rights that the law gives you and that can't be waived, or
+what GitHub's Terms of Service let other GitHub users do with public
+repositories on GitHub.
+
+The Video Walls kit itself is not in this repository.
+
+To ask for permission: https://firer.at/contact.html

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0b0e">
+<title>Video Walls for Altspace and VRChat worlds</title>
+<meta name="description" content="Show your world's video on whole walls, floors, domes and spheres, with light and reflections. A Unity kit for Altspace and VRChat.">
+<link rel="canonical" href="https://video-walls.firer.at/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fire-V-Player Video Walls">
+<meta property="og:title" content="Video Walls for Altspace and VRChat worlds">
+<meta property="og:description" content="Show your world's video on whole walls, floors, domes and spheres, with light and reflections. A Unity kit for Altspace and VRChat.">
+<meta property="og:url" content="https://video-walls.firer.at/">
+<meta property="og:image" content="https://video-walls.firer.at/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A room with a video repeated over its walls, floor, ceiling and columns">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/icon.svg" width="28" height="28" alt="">Video Walls</a>
+<nav aria-label="Site"><a href="altspace.html">Altspace guide</a><a href="vrchat.html">VRChat guide</a><a href="reference.html">Panel and screens</a><a href="index.html#get">Get the kit</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<h1>Put the video on the walls</h1>
+<div>
+<p>Video Walls is a Unity kit for Altspace and VRChat worlds. Whatever your video player is playing can cover whole walls, floors and ceilings, fill domes and spheres, and light the room. Everyone gets an in-world panel to change it.</p>
+<div class="btns"><a class="btn main" href="#get">Get the kit</a><a class="btn" href="altspace.html">Altspace guide</a><a class="btn" href="vrchat.html">VRChat guide</a></div>
+</div>
+</div></div>
+
+<div class="stage" id="stage">
+<div class="view">
+<canvas id="room" tabindex="0" role="img" aria-label="Interactive room showing the selected video wall style. Drag or use the arrow keys to look around."></canvas>
+<img class="fallback" src="assets/room.webp" width="1440" height="640" alt="A room with a video repeated over its walls, floor, ceiling and columns">
+</div>
+<div class="bar"><div class="wrap">
+<div class="row"><button class="btn" type="button" id="walls" aria-pressed="true">Video walls</button><button class="btn" type="button" id="pause">Pause</button></div>
+<label id="size-row">Size <input type="range" id="size" min="1" max="30" step="1" value="6"><output id="size-out" for="size">6 m</output></label>
+<label id="drift-row">Drift <input type="range" id="drift" min="-1" max="1" step="0.02" value="0"><output id="drift-out" for="drift">0.00 m/s</output></label>
+<label id="wedges-row" hidden>Wedges <input type="range" id="wedges" min="2" max="16" step="1" value="6"><output id="wedges-out" for="wedges">6</output></label>
+<label id="warp-row" hidden>Warp <input type="range" id="warp" min="0" max="1" step="0.1" value="0"><output id="warp-out" for="warp">0%</output></label>
+<label id="gap-row" hidden>Gallery gap <input type="range" id="gap" min="0" max="0.6" step="0.05" value="0.2"><output id="gap-out" for="gap">20%</output></label>
+<div class="row" id="light-row" hidden><label><input type="checkbox" id="light" checked> Video light</label><label><input type="checkbox" id="reflection" checked> Floor reflection</label></div>
+<div class="file"><input type="file" id="file" accept="video/*" aria-label="Try your own video"><span class="btn" aria-hidden="true">Try your own video</span></div>
+</div></div>
+<div class="wrap">
+<div class="picks" role="group" aria-label="Wall style"><button type="button" data-style="0" data-name="Faces" aria-pressed="true"><img src="assets/styles/faces.webp" width="320" height="180" alt="">Faces</button><button type="button" data-style="1" data-name="Curved" aria-pressed="false"><img src="assets/styles/curved.webp" width="320" height="180" alt="">Curved</button><button type="button" data-style="2" data-name="Wrap" aria-pressed="false"><img src="assets/styles/wrap.webp" width="320" height="180" alt="">Wrap</button><button type="button" data-style="3" data-name="Sphere" aria-pressed="false"><img src="assets/styles/sphere.webp" width="320" height="180" alt="">Sphere</button><button type="button" data-style="4" data-name="Dome" aria-pressed="false"><img src="assets/styles/dome.webp" width="320" height="180" alt="">Dome</button><button type="button" data-style="5" data-name="Projector" aria-pressed="false"><img src="assets/styles/projector.webp" width="320" height="180" alt="">Projector</button><button type="button" data-style="6" data-name="Gallery" aria-pressed="false"><img src="assets/styles/gallery.webp" width="320" height="180" alt="">Gallery</button><button type="button" data-style="7" data-name="Kaleidoscope" aria-pressed="false"><img src="assets/styles/kaleidoscope.webp" width="320" height="180" alt="">Kaleidoscope</button><button type="button" data-style="8" data-name="Tunnel" aria-pressed="false"><img src="assets/styles/tunnel.webp" width="320" height="180" alt="">Tunnel</button><button type="button" data-style="9" data-name="Swirl" aria-pressed="false"><img src="assets/styles/swirl.webp" width="320" height="180" alt="">Swirl</button><button type="button" data-style="10" data-name="Ripple" aria-pressed="false"><img src="assets/styles/ripple.webp" width="320" height="180" alt="">Ripple</button><button type="button" data-style="11" data-name="Prism" aria-pressed="false"><img src="assets/styles/prism.webp" width="320" height="180" alt="">Prism</button></div>
+<div class="notes"><p id="style-note" aria-live="polite"><strong>Faces</strong> Copies side by side on every face, with a dimmer copy on the floor and ceiling.</p>
+<p class="small">Drag to look around. The 12 styles use the kit's own projections and starting settings, shown here in an example room. Your own video stays on your device. <span id="file-note" role="status"></span></p></div>
+</div>
+</div>
+
+<section class="block"><div class="wrap">
+<h2>One kit for the whole room</h2>
+<p class="lead">Select your room in Unity, pick one menu item, and the walls, panel and lights are set up for you. Your meshes need no UVs, because the picture is projected onto them in world space.</p>
+<div class="features">
+<div><h3>Screens of any shape</h3><p>Add flat, curved, half dome, dome, sphere and cylinder screens. They show 360° and 180° video, planetarium fisheye and panoramas.</p></div>
+<div><h3>3D video</h3><p>Side by side and over-under, on every screen shape and on the walls too. Each screen can be in 3D or flat.</p></div>
+<div><h3>Light from the video</h3><p>A light that takes the video's colour, a projector that throws the picture across the room, and the screen reflected in the floor.</p></div>
+<div><h3>See-through screens</h3><p>A colour key makes black, green or any other colour vanish, so a dancer on a green screen can stand in your world.</p></div>
+<div><h3>A panel people can carry</h3><p>Style, size, colours, screens and lights, all in the world. Admins change it for everyone. Everyone else changes only their own view, and you can turn that off.</p></div>
+<div><h3>Light enough for Quest</h3><p>The walls use unlit shaders with one texture read per pixel and no extra cameras. The slower extras start off on standalone headsets.</p></div>
+</div>
+<div class="calm"><h3>Calm view</h3><p>Anyone sensitive to flashing or moving pictures can turn off the walls, the Video Screens, the video lights and the reflection for themselves. It stays that way whatever anyone else changes.</p></div>
+</div></section>
+
+<section class="block" id="get"><div class="wrap">
+<h2>Pick your platform</h2>
+<p class="lead">The wall styles, screens, picture settings and lights are the same in both. They are separate packages, so get the one for where your world lives.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Comparison of the Altspace and VRChat kits"><table class="compare">
+<thead><tr><td></td><th scope="col">Altspace</th><th scope="col">VRChat</th></tr></thead>
+<tbody>
+<tr><th scope="row">Price</th><td>Pay what you want, including nothing</td><td>Paid, see Ko-fi for the price</td></tr>
+<tr><th scope="row">You need</th><td>Unity 6.3 and the SideQuest Creator SDK 4.0.29 or newer</td><td>A world project with the VRChat Worlds SDK and TextMesh Pro</td></tr>
+<tr><th scope="row">Video player</th><td><a href="https://firer.at/pages/FireVPlayer/">Fire-V-Player</a></td><td>VizVid, ProTV, or any player with a render texture</td></tr>
+<tr><th scope="row">Who can change it for everyone</th><td>The space's admins. Their settings are saved for the space.</td><td>The instance owner, the master if you allow it, and names you list. Synced to late joiners.</td></tr>
+<tr><th scope="row">Only in this one</th><td><a href="altspace.html#room-styles">Room Styles</a>, a second panel that changes the look of the whole space, and a button on Fire-V-Player's hand controls</td><td>Events and a <code>Change</code> method for your own UdonSharp</td></tr>
+<tr><td></td><td><a class="btn main" href="https://ko-fi.com/FireRat666/shop">Get it for Altspace</a></td><td><a class="btn main" href="https://ko-fi.com/FireRat666/shop">Get it for VRChat</a></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<h2>Keep your own materials with FireRatShader</h2>
+<p class="lead">Turning the walls on swaps your surfaces' materials for the video. <a href="https://shader.firer.at/">FireRatShader</a> puts the video inside the material instead, so your lighting, normal maps and shadows still apply. In Altspace it can follow the Video Walls panel. <a href="altspace.html#fireratshader">How they work together</a></p>
+</div></section>
+
+<section class="block" id="questions"><div class="wrap">
+<h2>Questions</h2>
+<details><summary>Does it come with a video player?</summary><p>No. It shows what your world's player is playing. In Altspace that's Fire-V-Player. In VRChat it works with VizVid, ProTV, or any player whose render texture you can pick.</p></details>
+<details><summary>Can I use the Altspace package in VRChat, or the other way round?</summary><p>No. Each one needs its own platform's SDK. The Altspace kit runs on Visual Scripting and the VRChat kit runs on UdonSharp.</p></details>
+<details><summary>Will it change my room's materials for good?</summary><p>No. The walls swap materials only while they're on, and put yours back when they go off. The walls start off.</p></details>
+<details><summary>Can I choose which parts of the room show the video?</summary><p>Yes. Only the objects you select are used, and up to 8 groups of them can be switched separately from the panel.</p></details>
+<details><summary>Can I stop visitors changing things?</summary><p>Yes. Untick Local Changes on the Video Walls object and only admins can change settings. Calm view still works for everyone.</p></details>
+<details><summary>Is the source code included?</summary><p>The editor tools are a compiled DLL. The VRChat package also has UdonSharp scripts, because VRChat has to compile them, but they're obfuscated and not meant for editing. The shaders it writes into your project are normal shader files.</p></details>
+<details><summary>How do I update?</summary><p>Import the newer package over the old one, then use <strong>GameObject &gt; Fire-V-Player &gt; Update Video Wall Files</strong> in each scene that has Video Walls. Your objects, settings and material changes are kept.</p></details>
+<details><summary>Something isn't working. Where do I ask?</summary><p>Check the troubleshooting list in the <a href="altspace.html#troubleshooting">Altspace</a> or <a href="vrchat.html#troubleshooting">VRChat</a> guide first. If that doesn't fix it, <a href="https://firer.at/contact.html">contact me</a> with your Unity version, your video player and any errors in the Console.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>Fire-V-Player Video Walls, made by <a href="https://firer.at/">FireRat</a></p>
+<a href="https://ko-fi.com/FireRat666/shop">Ko-fi shop</a>
+<a href="https://firer.at/contact.html">Contact</a>
+<a href="https://github.com/FireRat666/Fire-VideoWalls">GitHub</a>
+<a href="https://firer.at/pages/FireVPlayer/">Fire-V-Player</a>
+<a href="https://shader.firer.at/">FireRatShader</a>
+</div></footer>
+<script src="assets/preview.js"></script>
+</body>
+</html>
